@@ -1,0 +1,16 @@
+{
+  "frontend/src/App.tsx": "Main application component that wraps the JARVIS assistant with ThemeProvider for dark mode support.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for backend operations including conversation history retrieval, message creation, conversation clearing, and system prompt fetching.",
+  "frontend/src/hooks/useSpeechRecognition.ts": "Custom hook wrapping Web Speech API for voice input with browser compatibility checks and state management.",
+  "frontend/src/hooks/useTextToSpeech.ts": "Custom hook wrapping Web Speech Synthesis API for text-to-speech output with markdown formatting removal.",
+  "frontend/src/hooks/useJarvisChat.ts": "Main chat orchestration hook that manages message flow, LLM response generation (placeholder), and TTS integration.",
+  "frontend/src/components/JarvisAssistant.tsx": "Primary JARVIS interface component with HUD background, header with arc reactor logo, conversation panel, voice input controls, and footer attribution.",
+  "frontend/src/components/ConversationPanel.tsx": "Scrollable glass-morphism panel displaying conversation messages with auto-scroll and empty state.",
+  "frontend/src/components/MessageBubble.tsx": "Individual message component with role-based styling for user vs JARVIS messages including timestamps.",
+  "frontend/src/components/MessageRenderer.tsx": "Custom markdown-like renderer component that parses and displays message content with support for bold, italic, code, and lists using React.ReactElement types.",
+  "frontend/src/components/VoiceInputButton.tsx": "Circular voice input button with arc reactor logo, animated glow effects, and listening state indicators.",
+  "frontend/src/components/ClearConversationButton.tsx": "Button with confirmation dialog to clear conversation history while preserving system prompt.",
+  "frontend/src/index.css": "Global styles with JARVIS-themed OKLCH color system, glass-morphism component classes using direct CSS properties instead of @apply, grid overlay, and glow animations.",
+  "frontend/tailwind.config.js": "Tailwind configuration extended with JARVIS color palette (cyan/blue), custom shadows, and animation utilities.",
+  "frontend/package.json": "Package configuration with react-markdown dependency added for message rendering."
+}

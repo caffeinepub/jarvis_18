@@ -1,0 +1,232 @@
+{
+  "kind": "build_request",
+  "title": "Create JARVIS voice assistant application",
+  "projectName": "JARVIS Assistant",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a backend conversation manager that stores conversation history with a system prompt defining JARVIS personality (loyal, efficient, dry British wit, professional tone)",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "You are JARVIS (Just A Rather Very Intelligent System), the sophisticated AI assistant from the Marvel Cinematic Universe"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend stores system prompt with JARVIS personality traits",
+        "Conversation history includes role (system/user/assistant) and content",
+        "System prompt is always the first message in context"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement conversation history management that retains the last 10 message pairs (user/assistant exchanges) plus the system prompt",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "def __init__(self, max_history=10)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend trims history to keep system prompt plus last 10 exchanges (20 messages)",
+        "History trimming preserves the system prompt at index 0",
+        "Older messages beyond the limit are automatically removed"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Create backend functions to add user messages and assistant messages to conversation history with automatic trimming after user messages",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "def add_user_message(self, message)",
+          "def add_assistant_message(self, message)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend provides method to add user messages with role 'user'",
+        "Backend provides method to add assistant messages with role 'assistant'",
+        "History is trimmed after adding user messages to maintain size limit"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Implement backend methods to retrieve full conversation context, last user message, and last assistant message",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "def get_context(self)",
+          "def get_last_user_message(self)",
+          "def get_last_assistant_message(self)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend returns complete conversation history including system prompt",
+        "Backend can retrieve the most recent user message from history",
+        "Backend can retrieve the most recent assistant message from history"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Add backend function to clear conversation history while preserving the system prompt",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "def clear_history(self)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend can reset conversation to initial state",
+        "System prompt is retained after clearing history",
+        "All user and assistant messages are removed"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Create a voice input interface with a microphone button to capture user voice commands",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "voice assistant mobile application"
+        ]
+      },
+      "acceptanceCriteria": [
+        "UI displays a microphone button for voice input",
+        "Button activates voice recording when pressed",
+        "Visual feedback indicates when recording is active"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Implement text-to-speech output that speaks JARVIS responses aloud with concise, spoken-friendly formatting",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Your responses will be spoken aloud via Text-to-Speech (TTS)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Frontend plays assistant responses using TTS",
+        "Responses are formatted for spoken delivery (concise, not verbose)",
+        "TTS can be interrupted or stopped by user"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Design a glass-like HUD interface displaying conversation history and structured data (lists, markdown) with a futuristic, Iron Man-inspired aesthetic",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "glass-like HUD interface",
+          "The app will render these nicely"
+        ]
+      },
+      "acceptanceCriteria": [
+        "UI has a translucent, glass-morphism design with subtle glows",
+        "Conversation messages are displayed in a scrollable HUD panel",
+        "Markdown formatting (bullets, numbered lists) renders correctly",
+        "Visual style evokes Iron Man's holographic interface aesthetic"
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Display user messages and assistant responses in the conversation view with role-based styling (user vs JARVIS)",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "def add_user_message",
+          "def add_assistant_message"
+        ]
+      },
+      "acceptanceCriteria": [
+        "User messages appear with distinct styling (e.g., right-aligned, different color)",
+        "JARVIS responses appear with their own styling (e.g., left-aligned, accent color)",
+        "Messages are clearly attributed to user or JARVIS"
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "text": "Add a clear conversation button to reset the chat while keeping the JARVIS system prompt active",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "def clear_history(self)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "UI provides a button to clear conversation",
+        "Clicking clear removes all messages except system prompt",
+        "Conversation context is reset in backend"
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "text": "Integrate LLM API to generate JARVIS responses based on conversation context with the defined system personality prompt",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "SYSTEM_PROMPT",
+          "This is the base instruction set given to the LLM"
+        ]
+      },
+      "acceptanceCriteria": [
+        "User messages are sent to LLM with full conversation context",
+        "LLM responses follow JARVIS personality (professional, witty, concise)",
+        "System prompt is included in every API request"
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not modify Internet Identity authentication hooks",
+    "Use single-actor architecture for all backend logic",
+    "TTS responses must be concise for spoken delivery",
+    "System prompt must always be preserved as the first message in conversation history"
+  ],
+  "nonGoals": [
+    "Implementing actual smart home device control",
+    "Building a custom LLM model",
+    "Creating voice synthesis that mimics Paul Bettany's voice",
+    "Integrating with external weather or calendar APIs"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Arc reactor icon with glowing blue core for app logo (arc-reactor-logo.dim_256x256.png)",
+      "Futuristic holographic HUD background with subtle grid pattern and cyan glow (hud-background.dim_1920x1080.png)"
+    ],
+    "edits": []
+  }
+}

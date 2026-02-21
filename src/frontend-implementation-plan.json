@@ -1,0 +1,134 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "JARVIS Voice Assistant Frontend Implementation",
+  "requirements": [
+    {
+      "id": "REQ-6",
+      "summary": "Create voice input interface with microphone button for capturing user commands",
+      "acceptanceCriteria": [
+        "UI displays a microphone button for voice input",
+        "Button activates voice recording when pressed",
+        "Visual feedback indicates when recording is active"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useSpeechRecognition.ts",
+          "operation": "create",
+          "description": "Create a custom React hook that wraps the Web Speech API (SpeechRecognition) to capture voice input. Handle browser compatibility, microphone permissions, and return recording state, transcript text, and start/stop methods. Include error handling for unsupported browsers."
+        },
+        {
+          "path": "frontend/src/components/VoiceInputButton.tsx",
+          "operation": "create",
+          "description": "Create a microphone button component using shadcn/ui Button. Use the useSpeechRecognition hook to control recording. Display visual feedback with animated pulse effect during active recording. Show different icons for idle/recording/processing states. Reference the generated arc reactor logo at frontend/public/assets/generated/arc-reactor-logo.dim_256x256.png as the microphone icon when idle."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Implement text-to-speech output for speaking JARVIS responses with concise formatting",
+      "acceptanceCriteria": [
+        "Frontend plays assistant responses using TTS",
+        "Responses are formatted for spoken delivery (concise, not verbose)",
+        "TTS can be interrupted or stopped by user"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useTextToSpeech.ts",
+          "operation": "create",
+          "description": "Create a custom React hook that wraps the Web Speech API (SpeechSynthesis) to play text aloud. Provide methods to speak text, stop/pause playback, and track speaking state. Include cleanup logic to cancel speech on unmount. Format text for spoken delivery by removing markdown syntax and excessive whitespace."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Design glass-like HUD interface with conversation history and Iron Man-inspired aesthetic",
+      "acceptanceCriteria": [
+        "UI has a translucent, glass-morphism design with subtle glows",
+        "Conversation messages are displayed in a scrollable HUD panel",
+        "Markdown formatting (bullets, numbered lists) renders correctly",
+        "Visual style evokes Iron Man's holographic interface aesthetic"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Add global CSS custom properties for JARVIS theme colors (cyan/blue accents, dark backgrounds) and glass-morphism effects (backdrop-blur, rgba backgrounds with low opacity). Include glow animations using box-shadow and subtle grid patterns. Reference the generated HUD background image at frontend/public/assets/generated/hud-background.dim_1920x1080.png as a body background-image with low opacity overlay."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind theme with JARVIS-specific colors (jarvis-blue, jarvis-cyan, jarvis-glow) and custom utilities for glass-morphism effects. Add animation keyframes for pulse, glow, and holographic shimmer effects to support the futuristic HUD aesthetic."
+        },
+        {
+          "path": "frontend/src/components/ConversationPanel.tsx",
+          "operation": "create",
+          "description": "Create a scrollable conversation panel component with glass-morphism styling (backdrop-blur-lg, border with glow, semi-transparent background). Display messages in a vertical list with auto-scroll to bottom on new messages. Use shadcn/ui ScrollArea for smooth scrolling. Apply JARVIS theme colors and subtle grid overlay from Tailwind config."
+        },
+        {
+          "path": "frontend/src/components/MessageRenderer.tsx",
+          "operation": "create",
+          "description": "Create a component to render individual messages with markdown support. Use a markdown library (react-markdown) to parse and display lists, bold, italic, and code blocks. Apply glass-morphism card styling with role-specific accents (user vs JARVIS). Ensure text is readable with sufficient contrast against the dark HUD background."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Display user and assistant messages with role-based styling in conversation view",
+      "acceptanceCriteria": [
+        "User messages appear with distinct styling (e.g., right-aligned, different color)",
+        "JARVIS responses appear with their own styling (e.g., left-aligned, accent color)",
+        "Messages are clearly attributed to user or JARVIS"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/MessageBubble.tsx",
+          "operation": "create",
+          "description": "Create a message bubble component that renders a single message with role-based styling. For user messages: right-align, use secondary glass background, apply blue accent border. For JARVIS messages: left-align, use primary glass background, apply cyan accent border and glow effect. Include timestamp and role label (\"You\" vs \"JARVIS\"). Use MessageRenderer component for content."
+        }
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "summary": "Add clear conversation button to reset chat while preserving system prompt",
+      "acceptanceCriteria": [
+        "UI provides a button to clear conversation",
+        "Clicking clear removes all messages except system prompt",
+        "Conversation context is reset in backend"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/ClearConversationButton.tsx",
+          "operation": "create",
+          "description": "Create a button component using shadcn/ui Button with a trash/reset icon. On click, call the backend clearConversation method from the backend interface, then refresh the conversation display. Include confirmation dialog (using shadcn/ui AlertDialog) to prevent accidental clears. Style with glass-morphism and subtle red accent for destructive action."
+        }
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "summary": "Integrate LLM API to generate JARVIS responses with personality-driven context",
+      "acceptanceCriteria": [
+        "User messages are sent to LLM with full conversation context",
+        "LLM responses follow JARVIS personality (professional, witty, concise)",
+        "System prompt is included in every API request"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useJarvisChat.ts",
+          "operation": "create",
+          "description": "Create a custom React hook to manage JARVIS conversation flow. On user input: (1) call backend createMessage with role='user' and content, (2) call backend getConversationHistory to retrieve full context, (3) make HTTP request to LLM API (e.g., OpenAI) with conversation history (backend handles outcall via http-outcalls component), (4) call backend createMessage with role='assistant' and LLM response, (5) trigger TTS to speak the response using useTextToSpeech hook. Include loading states and error handling. Note: Verify the http-outcalls component usage instructions for backend HTTP request handling."
+        },
+        {
+          "path": "frontend/src/components/JarvisAssistant.tsx",
+          "operation": "create",
+          "description": "Create the main JARVIS assistant component that orchestrates the entire interface. Integrate VoiceInputButton, ConversationPanel, ClearConversationButton, and useJarvisChat hook. Handle voice input transcription and pass to chat hook. Display loading spinner during LLM response generation. Apply glass-morphism layout with flexbox positioning. Use the arc reactor logo as app branding in the header."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Replace existing content with the JarvisAssistant component as the main application view. Remove any placeholder content. Ensure the app fills the viewport and applies the JARVIS theme background (HUD background image with dark overlay) from index.css. Do not create additional routes; this is a single-page voice assistant interface."
+        }
+      ]
+    }
+  ]
+}

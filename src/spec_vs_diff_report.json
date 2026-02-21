@@ -1,0 +1,58 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-21T14:12:38.056Z",
+  "summary": "The implementation covers most frontend and backend requirements for the JARVIS voice assistant. Backend conversation management, history trimming, and message operations are implemented. Frontend includes voice input, TTS output, glass-morphism HUD design, and conversation display. However, LLM API integration is only stubbed with placeholder responses, and the system prompt preservation in conversation history appears incomplete.",
+  "missing_requirements": [
+    {
+      "id": "REQ-11",
+      "requirement": "Integrate LLM API to generate JARVIS responses based on conversation context with the defined system personality prompt",
+      "reason": "The implementation uses a placeholder function 'generateJarvisResponse' with hardcoded responses instead of actual LLM API integration. The acceptance criteria require LLM responses to follow JARVIS personality and include the system prompt in every API request, but no external LLM API calls are made.",
+      "evidence": [
+        "frontend/src/hooks/useJarvisChat.ts"
+      ]
+    },
+    {
+      "id": "REQ-1",
+      "requirement": "System prompt must always be the first message in conversation history context",
+      "reason": "The backend stores a system prompt constant but does not appear to add it as the first message in the conversation history array. The getConversationHistory returns messages array and systemPrompt separately, but the system prompt is not present as message[0] with role='system'.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "requirement": "History trimming preserves the system prompt at index 0",
+      "reason": "The trimHistory function trims messages but does not explicitly preserve or handle a system prompt message at index 0. The implementation trims to the last 20 messages but does not ensure the system prompt remains as the first message.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    }
+  ],
+  "hallucinated_features": [],
+  "confidence": 0.85,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/ClearConversationButton.tsx",
+    "frontend/src/components/ConversationPanel.tsx",
+    "frontend/src/components/JarvisAssistant.tsx",
+    "frontend/src/components/MessageBubble.tsx",
+    "frontend/src/components/MessageRenderer.tsx",
+    "frontend/src/components/VoiceInputButton.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useJarvisChat.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/hooks/useSpeechRecognition.ts",
+    "frontend/src/hooks/useTextToSpeech.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}
